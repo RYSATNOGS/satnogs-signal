@@ -4,24 +4,33 @@ version = "0.1.0"
 description = "Signal-vs-noise classification for SatNOGS waterfall observations"
 requires-python = ">=3.10"
 dependencies = [
-    "requests>=2.31",
-    "Pillow>=10.0",
-    "numpy>=1.24",
-    "torch>=2.2",
-    "torchvision>=0.17",
-    "transformers==5.15.0",
-    "gradio>=4.0",
+    "requests",
+    "Pillow",
+    "numpy",
+    "torch",
+    "torchvision",
+    "transformers",
+    "gradio",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest"]
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["satnogs_signal*"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -4,7 +4,10 @@
 #   docker compose run --rm --service-ports app python app.py    # serve the dashboard
 services:
   app:
-    build: .
+    build:
+      context: .
+      pull: true
+      no_cache: true
     image: satnogs-signal
     working_dir: /app
     volumes:
